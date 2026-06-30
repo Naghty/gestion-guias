@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  gestion-guias-api:
+    build: .
+    container_name: gestion-guias-container
+    ports:
+      - "8080:8080"
+    environment:
+      # Configuración de Autenticación (Azure AD B2C)
+      - AZURE_ISSUER_URI=https://guiascloud.b2clogin.com/guiascloud.onmicrosoft.com/B2C_1_susi/v2.0/
+      - AZURE_JWK_URI=https://guiascloud.b2clogin.com/guiascloud.onmicrosoft.com/discovery/v2.0/keys
+      
+      # Configuración de Almacenamiento (AWS S3)
+      - AWS_ACCESS_KEY=${AWS_ACCESS_KEY:-dummy-key}
+      - AWS_SECRET_KEY=${AWS_SECRET_KEY:-dummy-secret}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-dummy-token}
+      - AWS_S3_REGION=us-east-1
+      - AWS_S3_BUCKET_NAME=gestion-guias-benjamin-zamorano
+    restart: always
